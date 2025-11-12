@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Protocollo Parabellum — 3 Fasi</title>
+<style>
+:root{--bg:#0b0e11;--card:#0f1316;--muted:#9aa3a8;--accent:#66d9ef;--glass:rgba(255,255,255,0.03)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter, sans-serif;background:var(--bg);color:#e6eef2}
+header{padding:16px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:center}
+h1{margin:0;font-size:18px}
+.container{max-width:900px;margin:16px auto;padding:12px}
+.day-title{font-weight:700;margin:0 0 8px}
+.exercise{display:flex;justify-content:space-between;padding:6px 8px;background:rgba(255,255,255,0.02);border-radius:6px;margin-bottom:4px}
+.ex-name{font-weight:600}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}
+.tab{padding:6px 10px;border-radius:6px;background:var(--glass);color:var(--muted);cursor:pointer;white-space:nowrap}
+.tab.active{background:linear-gradient(90deg,#111417,var(--card));color:#fff;border:1px solid rgba(255,255,255,0.04)}
+</style>
+</head>
+<body>
+<header>
+<h1>Protocollo Parabellum — 3 Fasi</h1>
+</header>
+<div class="container">
+<div class="tabs" id="phaseTabs"></div>
+<div class="tabs" id="weekTabs"></div>
+<div id="dayContent"></div>
+</div>
+<script>
+const phases=[
+  {name:'Fase 1', weeks:[
+    {name:'Settimana 1', days:[
+      {day:'Lunedì', exercises:['Panca piana','Panca inclinata','Croci','Dip','Pushdown','Chest fly','Pullover','French press']},
+      {day:'Martedì', exercises:['Stacco','Pulldown','Rematore','Curl bilanciere','Hammer curl','Pullover lat','Rematore manubrio','Curl alternato']},
+      {day:'Giovedì', exercises:['Squat','Leg press','Affondi','Leg curl','Calf raises','Plank','Crunch','Hip thrust']},
+      {day:'Venerdì', exercises:['Military press','Alzate laterali','Arnold press','Face pulls','Hanging leg raise','Shrugs','Alzate frontali','Russian twist']}
+    ]},
+    {name:'Settimana 2', days:[/* copia Settimana 1 o personalizza */]},
+    {name:'Settimana 3', days:[/* copia Settimana 1 o personalizza */]},
+    {name:'Settimana 4', days:[/* copia Settimana 1 o personalizza */]}
+  ]},
+  {name:'Fase 2', weeks:[
+    {name:'Settimana 1', days:[/* esercizi Fase 2 */]},
+    {name:'Settimana 2', days:[/* ... */]},
+    {name:'Settimana 3', days:[/* ... */]},
+    {name:'Settimana 4', days:[/* ... */]}
+  ]},
+  {name:'Fase 3', weeks:[
+    {name:'Settimana 1', days:[/* esercizi Fase 3 */]},
+    {name:'Settimana 2', days:[/* ... */]},
+    {name:'Settimana 3', days:[/* ... */]},
+    {name:'Settimana 4', days:[/* ... */]}
+  ]}
+];
+
+let currentPhase=0;
+let currentWeek=0;
+function renderPhaseTabs(){
+  const tabs=document.getElementById('phaseTabs');
+  tabs.innerHTML='';
+  phases.forEach((p,i)=>{
+    const btn=document.createElement('div');
+    btn.className='tab'+(i===currentPhase?' active':'');
+    btn.textContent=p.name;
+    btn.onclick=()=>{currentPhase=i;currentWeek=0;renderPhaseTabs();renderWeekTabs();renderWeek();};
+    tabs.appendChild(btn);
+  });
+}
+function renderWeekTabs(){
+  const tabs=document.getElementById('weekTabs');
+  tabs.innerHTML='';
+  const weeks=phases[currentPhase].weeks;
+  weeks.forEach((w,i)=>{
+    const btn=document.createElement('div');
+    btn.className='tab'+(i===currentWeek?' active':'');
+    btn.textContent=w.name;
+    btn.onclick=()=>{currentWeek=i;renderWeekTabs();renderWeek();};
+    tabs.appendChild(btn);
+  });
+}
+function renderWeek(){
+  const content=document.getElementById('dayContent');
+  content.innerHTML='';
+  const week=phases[currentPhase].weeks[currentWeek];
+  week.days.forEach(d=>{
+    const h=document.createElement('h2');
+    h.className='day-title';
+    h.textContent=d.day;
+    content.appendChild(h);
+    d.exercises.forEach(ex=>{
+      const div=document.createElement('div');
+      div.className='exercise';
+      const name=document.createElement('div');
+      name.className='ex-name';
+      name.textContent=ex;
+      div.appendChild(name);
+      content.appendChild(div);
+    });
+  });
+}
+
+renderPhaseTabs();
+renderWeekTabs();
+renderWeek();
+</script>
+</body>
+</html>
